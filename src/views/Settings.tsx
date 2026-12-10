@@ -103,6 +103,9 @@ export default function SettingsModal() {
   return (
     <div className="scrim" onMouseDown={(e) => e.target === e.currentTarget && close()}>
       <div className="modal">
+        <button className="btn ghost icon modal-x" aria-label="閉じる" title="閉じる" onClick={close}>
+          ×
+        </button>
         <nav>
           {(
             [

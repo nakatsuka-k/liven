@@ -265,10 +265,10 @@ export default function Studio() {
         >
           <Icon name="back" />
         </button>
-        <Logo />
+        <span className="hide-sm"><Logo /></span>
         <input
           ref={nameRef}
-          className="input nodrag"
+          className="input nodrag name-input"
           style={{ width: 180, height: 28, background: 'transparent', borderColor: 'transparent', fontWeight: 700, fontSize: 13.5 }}
           value={model.name}
           onFocus={(e) => (e.target.style.borderColor = '')}
@@ -290,7 +290,7 @@ export default function Studio() {
           )}
         </span>
         <div className="spacer" />
-        <div className="nodrag">
+        <div className="nodrag modebar">
           <Seg<Mode>
             value={mode}
             onChange={(v) => set({ mode: v })}
@@ -319,11 +319,11 @@ export default function Studio() {
         <div className="spacer" />
         <KeyChips />
         <button className="btn nodrag" onClick={() => set({ paletteOpen: true })} title="言葉で調整（⌘K）">
-          <Icon name="spark" size={14} /> アシスタント <span className="kbd">⌘K</span>
+          <Icon name="spark" size={14} /> <span className="hide-sm">アシスタント</span> <span className="kbd hide-sm">⌘K</span>
         </button>
         <div className="nodrag" style={{ position: 'relative' }}>
           <button className="btn" onClick={() => setExportOpen(true)}>
-            <Icon name="download" size={14} /> 書き出し
+            <Icon name="download" size={14} /> <span className="hide-sm">書き出し</span>
           </button>
           {exportOpen && <ExportMenu onClose={() => setExportOpen(false)} />}
         </div>
@@ -334,7 +334,7 @@ export default function Studio() {
       </TopBar>
       <div className="studio-body">
         {mode === 'layers' && <LayersPanel />}
-        <div style={{ position: 'relative', flex: 1, minWidth: 0, display: 'flex' }}>
+        <div className="stage-box" style={{ position: 'relative', flex: 1, minWidth: 0, display: 'flex' }}>
           <CanvasView />
           <MotionPad />
         </div>

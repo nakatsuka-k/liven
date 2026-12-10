@@ -584,3 +584,56 @@ a.btn { text-decoration: none; }
 .feature-grid .feature span:not(.ficon) { white-space: normal; overflow: visible; text-overflow: clip; font-size: 12.5px; }
 .feature-grid .feature .ficon svg { grid-row: auto; color: var(--accent); }
 .hero-points li { white-space: nowrap; }
+
+/* ---------- small screens (phones) ---------- */
+.btn.icon { flex: none; min-width: 28px; }
+.toggle::before { content: ''; position: absolute; inset: -8px -4px; }
+.layer button, .layers button, .panel-head button { min-width: 28px; min-height: 28px; }
+.site-foot a { display: inline-flex; align-items: center; min-height: 28px; }
+.modal .content a { display: inline-flex; align-items: center; min-height: 28px; }
+
+@media (max-width: 760px) {
+  html, body, #root { height: 100dvh; }
+  .topbar { gap: 6px; padding: 0 8px; }
+  .studio .topbar { height: auto; flex-wrap: wrap; padding: 6px 8px; row-gap: 6px; }
+  .studio .topbar > .spacer, .studio .topbar .savestate, .studio .topbar .keychip, .studio .topbar .kbd { display: none; }
+  .studio .topbar .name-input { flex: 1; min-width: 0; width: auto !important; }
+  .studio .topbar .modebar { order: 10; width: 100%; }
+  .studio .topbar .modebar .seg { display: flex; width: 100%; }
+  .studio .topbar .modebar .seg button { flex: 1; height: 32px; }
+  .studio .topbar .btn { padding: 0 8px; height: 32px; min-width: 32px; justify-content: center; }
+  .studio .topbar .btn.icon { padding: 0; }
+  .studio-body { flex-direction: column; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
+  .stage-box { flex: none !important; height: 44dvh; position: sticky !important; top: 0; z-index: 6; border-bottom: 1px solid var(--line); background: var(--ink-0); }
+  .leftbar { width: 100%; border-right: 0; border-bottom: 1px solid var(--line); flex: none; }
+  .leftbar .layers { max-height: 260px; }
+  .inspector { width: 100%; border-left: 0; flex: none; overflow: visible; }
+  .hud.tl { flex-wrap: wrap; max-width: calc(100% - 16px); gap: 6px; left: 8px; top: 8px; }
+  .hud.tl .glass:nth-child(3) { display: none; }
+  .pad { left: 8px; right: 8px; bottom: 8px; transform: none; width: auto; overflow-x: auto; justify-content: flex-start; -webkit-overflow-scrolling: touch; }
+  .pad > * { flex: none; }
+  .padbtn { min-width: 56px; padding: 6px 6px 5px; }
+
+  .scrim { align-items: stretch; }
+  .modal { width: 100vw; height: 100dvh; border-radius: 0; grid-template-columns: 1fr; grid-template-rows: auto 1fr; border: 0; }
+  .modal nav { display: flex; gap: 4px; padding: 8px; border-right: 0; border-bottom: 1px solid var(--line); overflow-x: auto; }
+  .modal nav button { flex: none; height: 34px; }
+  .modal .content { padding: 18px 16px 28px; }
+
+  .create-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: 38dvh minmax(0, 1fr); }
+  .create-side { border-left: 0; border-top: 1px solid var(--line); }
+  .create-side .scroll { padding: 18px 16px 8px; }
+  .create-side footer { padding: 12px 16px 18px; }
+  .variants { max-width: 100%; overflow-x: auto; }
+}
+@media (max-width: 360px) {
+  .studio .topbar .btn.icon[title^="元に"], .studio .topbar .btn.icon[title^="やり直"] { display: none; }
+}
+.modal { position: relative; }
+.modal-x { position: absolute; top: 8px; right: 8px; z-index: 2; font-size: 22px; line-height: 1; width: 32px; height: 32px; padding: 0; }
+@media (max-width: 760px) {
+  .stage-box { order: -1; }
+  .modal nav { margin-right: 48px; }
+  .modal-x { top: 6px; right: 6px; }
+  .hud.tl .glass:nth-child(1) button:nth-child(2), .hud.tl .glass:nth-child(1) button:nth-child(3), .hud.tl .glass:nth-child(1) button:nth-child(4) { display: none; }
+}
