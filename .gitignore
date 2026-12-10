@@ -1,0 +1,11 @@
+node_modules/
+out/
+dist/
+release/
+src/renderer/public/mediapipe/
+.DS_Store
+*.log
+site/dist/
+__pycache__/
+tools/recorder/models/
+public/mediapipe/

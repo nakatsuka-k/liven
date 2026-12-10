@@ -1,0 +1,33 @@
+{
+  "name": "liven",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Turn one illustration (or one sentence) into a live 2D avatar in your browser. Powered by Nano Banana 3.",
+  "type": "module",
+  "license": "MIT",
+  "author": "nakatsuka-k",
+  "homepage": "https://liven-app.pages.dev",
+  "repository": { "type": "git", "url": "https://github.com/nakatsuka-k/liven.git" },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "postinstall": "node scripts/copy-mediapipe.mjs",
+    "deploy": "vite build && wrangler pages deploy dist --project-name liven-app --branch main"
+  },
+  "devDependencies": {
+    "@mediapipe/tasks-vision": "^1.3.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "ag-psd": "^34.2.4",
+    "fflate": "^0.8.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "zustand": "^5.1.0"
+  }
+}
